@@ -1,0 +1,21 @@
+# Virtual environment
+ai_powered/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Pytest cache
+.pytest_cache/
+
+# Environment variables
+.env
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+
+# Storage data
+storage/*.json

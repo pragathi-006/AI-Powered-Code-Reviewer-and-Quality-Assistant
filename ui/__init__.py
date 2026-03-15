@@ -1,0 +1,4 @@
+from .metrics_view import render_metrics_view
+from .complexity_view import render_complexity_view
+from .function_analysis_view import render_function_analysis_view
+from .file_analysis_view import render_file_analysis_view
