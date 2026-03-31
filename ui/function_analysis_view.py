@@ -46,8 +46,8 @@ def render_function_analysis_view(functions):
             border:1px solid #334155;
             color:#F8FAFC;
         ">
-            <b style="color:#A78BFA;">Start Line:</b> {func['start_line']}<br><br>
-            <b style="color:#A78BFA;">End Line:</b> {func['end_line']}<br><br>
+            <b style="color:#A78BFA;">Start Line:</b> {func.get('start_line','N/A')}<br><br>
+            <b style="color:#A78BFA;">End Line:</b> {func.get('end_line','N/A')}<br><br>
             <b style="color:#A78BFA;">Complexity:</b> {complexity}<br><br>
             <b style="color:#A78BFA;">Has Docstring:</b> {func['has_docstring']}<br><br>
             <b style="color:{color}; font-size:16px;">

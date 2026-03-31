@@ -1,15 +1,15 @@
 """This module provides documented functions."""
 
 def analyze_string(input_string):
-    """Analyze the input string and return its word and character counts.
+    """Analyze the given string and return its word and character counts.
 Parameters
 ----------
 input_string : str
 The string to be analyzed.
 Returns
 -------
-tuple of int
-A tuple containing the word count and character count, respectively."""
+tuple of (int, int)
+A tuple containing the word count and character count respectively."""
     word_count = count_words(input_string)
     char_count = count_characters(input_string)
     return (word_count, char_count)
@@ -28,20 +28,20 @@ The number of words in the input string."""
     return len(words)
 
 def count_characters(input_string):
-    """Count the number of characters in a string, ignoring spaces.
+    """Count the number of non‑space characters in a string.
 Parameters
 ----------
 input_string : str
-The string from which spaces will be removed before counting characters.
+The string from which characters are counted; spaces are ignored.
 Returns
 -------
 int
-The number of characters in the string after removing spaces."""
+The total number of characters in ``input_string`` after removing spaces."""
     characters_without_spaces = input_string.replace(' ', '').strip()
     return len(characters_without_spaces)
 
 def reverse_list_in_place(input_list):
-    """Reverse the elements of the list in place.
+    """Reverse the list in place.
 Parameters
 ----------
 input_list : list
@@ -49,7 +49,7 @@ The list to be reversed in place.
 Returns
 -------
 None
-No return value; the list is modified in place."""
+This function modifies the list in place and does not return a value."""
     input_list.reverse()
 if __name__ == '__main__':
     sample_string = 'Python functions make code organized and reusable'

@@ -16,11 +16,11 @@ def extract_structure(source_code):
         if isinstance(node, ast.FunctionDef):
 
             doc = ast.get_docstring(node)
-
             functions.append({
                 "name": node.name,
-                "lineno": node.lineno,
-                "has_docstring": bool(doc)
+                "has_docstring": bool(doc),
+                "start_line": node.lineno,
+                "end_line": getattr(node, "end_lineno", node.lineno)
             })
 
         elif isinstance(node, ast.ClassDef):

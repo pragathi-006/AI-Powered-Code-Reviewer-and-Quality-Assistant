@@ -129,6 +129,13 @@ def ensure_summary_line(docstring, function_code):
 
     return "\n".join(lines)
 
+def ensure_returns_section(docstring):
+
+    if "return" not in docstring.lower():
+
+        docstring += "\n\nReturns:\n    Any: Result of the function."
+
+    return docstring
 
 # -----------------------------
 # GENERATE DOCSTRING
@@ -153,5 +160,7 @@ def generate_docstring(function_code, style):
     generated = clean_generated_docstring(generated)
 
     generated = ensure_summary_line(generated, function_code)
+
+    generated = ensure_returns_section(generated)
 
     return generated

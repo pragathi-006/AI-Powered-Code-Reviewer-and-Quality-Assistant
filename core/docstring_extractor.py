@@ -44,7 +44,9 @@ def extract_functions_with_docstrings(path):
                     file_functions.append({
                         "name": node.name,
                         "args": args,
-                        "has_docstring": bool(docstring)
+                        "has_docstring": bool(docstring),
+                        "start_line": node.lineno,
+                        "end_line": getattr(node, "end_lineno", node.lineno)
                     })
 
             results.append({
@@ -77,8 +79,10 @@ def extract_functions_with_docstrings(path):
             functions.append({
                 "name": node.name,
                 "docstring": docstring,
+                "has_docstring":bool(docstring),
                 "code": function_code,
-                "has_docstring": bool(docstring)
+                "start_line": node.lineno,
+                "end_line":  getattr(node, "end_lineno", node.lineno)
             })
 
     return functions
